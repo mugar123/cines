@@ -17,6 +17,8 @@ La ficha de cada cine enlaza con el exhibidor. Los horarios de [OCINE Tormes](ht
 
 El cine puede abrir la preventa para más fechas de las que muestra Tu Cine. Si el día solicitado queda más allá del último pase de la guía, CINES indica en `avisos` hasta qué fecha encontró horarios para ese recinto. El cálculo ignora las fechas vacías del selector y también se aplica al usar Tu Cine como segunda fuente. Se conserva cualquier pase de la fuente principal. Si hay una ficha del exhibidor que coincide de forma inequívoca con la película consultada, el aviso incluye el enlace para comprobar la fecha.
 
+Como segunda fuente, Tu Cine se consulta en un máximo de cinco recintos por consulta, mientras quede tiempo: primero los que no tienen pases en la fuente principal y después los más cercanos. En la CLI, `--max-guides` cambia ese máximo entre 0 y 20. El MCP mantiene cinco. `avisos` nombra los recintos que quedan sin contrastar. Para comprobar uno, indícalo con `--cinema`.
+
 En [Vigo](https://ocinepremiumgranvia.es/) y Santa Marta se usa la referencia geográfica del centro comercial que publica la guía. En [Sevilla](https://sevilla.cinesaxion.com/index?pag=contacto), Axión Aleste tiene su propia dirección y su propio identificador de cartelera. Su [posición aproximada](https://mapcarta.com/es/N13650354859) procede de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright). Es un recinto diferente al antiguo [cine de Zona Este](https://www.diariodesevilla.es/sevilla/sevilla-pierde-cine-barato-cierre_0_2005066806.html).
 
 ## Fuentes locales y atribución

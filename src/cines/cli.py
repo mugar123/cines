@@ -128,6 +128,13 @@ def parser(cmd: str) -> Parser:
     p.add_argument(
         "--limite", "--limit", type=int, default=10, help="de 1 a 100 sesiones, 10 por defecto"
     )
+    p.add_argument(
+        "--max-guias",
+        "--max-guides",
+        dest="guias",
+        type=int,
+        help="cines que se contrastan con Tu Cine, de 0 a 20, 5 por defecto",
+    )
     if cmd not in {"watch", "open", "alerts", "alertas"}:
         p.add_argument("--inicio", "--offset", type=int, help="sesiones que se saltan, de 0 a 10000")
     p.add_argument("--ida", "--outbound", type=int, help="minutos para llegar al cine")
@@ -181,6 +188,8 @@ def parse(cmd, args):
         q["estrenos"] = True
     if not 1 <= q.get("limite", 10) <= 100:
         raise UsageError("usa --limit o --limite de 1 a 100")
+    if not 0 <= q.get("guias", 0) <= 20:
+        raise UsageError("usa --max-guides o --max-guias de 0 a 20")
     if q.pop("vose", False):
         q["formato"] = (q.get("formato", "") + ",VOSE").strip(",")
     if "modo" in q:

@@ -50,15 +50,15 @@ def _public(site, km):
 class Combined:
     """El único estado compartido es la caché del proveedor. Cada consulta acota sus recintos."""
 
-    def __init__(self, remote, selected=()):
+    def __init__(self, remote, selected=(), guides=None):
         self.remote = remote
         self.selected = tuple(selected)
         from .exhibidores.contraste import Window
 
-        self.contrast = Window()
+        self.contrast = Window(guides)
 
-    def for_cinemas(self, cinemas):
-        return Combined(self.remote, cinemas)
+    def for_cinemas(self, cinemas, guides=None):
+        return Combined(self.remote, cinemas, guides)
 
     def nearby(self, q):
         from . import candidatos, geografia
@@ -241,8 +241,8 @@ class Combined:
         return result
 
 
-def scoped(source, cinemas):
-    return source.for_cinemas(cinemas) if isinstance(source, Combined) else source
+def scoped(source, cinemas, guides=None):
+    return source.for_cinemas(cinemas, guides) if isinstance(source, Combined) else source
 
 
 def general_source(cinema):

@@ -299,8 +299,8 @@ export function mergeGuide(rows, local, site, day, notices) {
 export async function supplement(rows, cinemas, q, cached, notices) {
   const found = new Set(rows.map((r) => r.id));
   const official = new Set(rows.filter((r) => r.source && (!r.date || r.date === q.date)).map((r) => r.id));
-  // Ordenar antes de calcular huellas permite parar después de localizar
-  // la primera guía válida que quedaría fuera del presupuesto.
+  // Ordenar antes de calcular huellas permite leer primero los recintos sin
+  // pases y los más cercanos. Las huellas no piden nada a la red.
   const candidates = cinemas.filter((c) => !official.has(c.id) && data.guides[c.id]);
   candidates.sort(
     (a, b) => Number(found.has(a.id)) - Number(found.has(b.id)) || a.distancia_km - b.distancia_km,
@@ -308,11 +308,17 @@ export async function supplement(rows, cinemas, q, cached, notices) {
   let next = 0,
     used = 0,
     any = false;
-  for (const candidate of candidates) {
+  for (const [i, candidate] of candidates.entries()) {
     const site = await identify(candidate);
     if (!site) continue;
     if (used >= 5 || cached.remaining?.() < 3) {
-      notices.push("Contraste parcial con Tu Cine. Indica un cine para comprobarlo en detalle.");
+      const unchecked = [site.nombre];
+      for (const rest of candidates.slice(i + 1)) if (await identify(rest)) unchecked.push(rest.nombre);
+      notices.push(
+        "Contraste parcial con Tu Cine. Sin comprobar: " +
+          unchecked.join(", ") +
+          ". Indica un cine para comprobarlo en detalle.",
+      );
       break;
     }
     used++;
