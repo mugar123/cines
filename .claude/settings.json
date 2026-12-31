@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(/.dev.vars*)",
+      "Read(/remoto/.dev.vars*)",
+      "Read(/client_secret*.json)",
+      "Read(/credentials*.json)",
+      "Read(/token*.json)",
+      "Read(/*.pem)",
+      "Read(/*.key)",
+      "Edit(/remoto/municipios.json)"
+    ]
+  }
+}
