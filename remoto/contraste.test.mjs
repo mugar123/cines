@@ -469,6 +469,7 @@ test("respeta el margen de lecturas y nunca cobra a otra petición la cuota agot
   const limited = boundedCache(store, 2);
   assert.equal(await supplement([], [cinema], q, limited, notes), false);
   assert.match(notes[0], /parcial/);
+  assert.match(notes[0], /Sin comprobar: Megarama Salamanca\./);
   assert.equal(reads, 0);
   assert.throws(
     () => limited.extra(3),

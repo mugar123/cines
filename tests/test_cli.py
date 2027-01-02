@@ -201,6 +201,16 @@ class TerminalTests(unittest.TestCase):
                 self.assertEqual(self.invoke(*args, status=2)["code"], "usage")
         self.upstream.assert_not_called()
 
+    def test_max_guides_goes_from_zero_to_twenty(self):
+        self.assertEqual(cli.parse("search", ["--max-guides", "12"])["guias"], 12)
+        self.assertEqual(cli.parse("buscar", ["Dune", "--max-guias", "0"])["guias"], 0)
+        self.assertNotIn("guias", cli.parse("search", ["--demo"]))
+        for value in ("-1", "21"):
+            with self.subTest(value=value):
+                args = ["search", "Madrid", "--max-guides", value, "--demo"]
+                self.assertEqual(self.invoke(*args, status=2)["code"], "usage")
+        self.upstream.assert_not_called()
+
     def test_text_for_venue_and_rates(self):
         data = json.loads(self.invoke("cinemas", "Madrid", "--demo"))
         with patch(

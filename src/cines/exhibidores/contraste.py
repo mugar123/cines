@@ -289,10 +289,12 @@ def merge(rows, local, site, day):
 class Window:
     """Presupuesto compartido solo por los municipios de esta consulta."""
 
-    def __init__(self):
-        self.left = MAX_GUIDES
+    def __init__(self, limit=None):
+        self.left = MAX_GUIDES if limit is None else limit
         self.next_read = 0.0
-        self.warned = False
+        # Un recinto sin contrastar se nombra una sola vez, aunque vuelva a
+        # aparecer en otro municipio de la misma consulta.
+        self.unchecked = set()
 
     def _fetch(self, site):
         delay = self.next_read - time.monotonic()
@@ -308,13 +310,16 @@ class Window:
         seen = {r["cinema_id"] for r in rows}
         sites_to_read.sort(key=lambda c: (c["id"] in seen, c.get("distancia_km", 0)))
         supplemented = False
-        for site in sites_to_read:
+        for i, site in enumerate(sites_to_read):
             if not self.left or remaining() < 3:
-                if not self.warned:
+                pending = [s for s in sites_to_read[i:] if s["id"] not in self.unchecked]
+                if pending:
+                    self.unchecked.update(s["id"] for s in pending)
                     rows.notices.append(
-                        "Contraste parcial con Tu Cine. Indica un cine para comprobarlo en detalle."
+                        "Contraste parcial con Tu Cine. Sin comprobar: "
+                        + ", ".join(s["nombre"] for s in pending)
+                        + ". Indica un cine para comprobarlo en detalle."
                     )
-                    self.warned = True
                 break
             self.left -= 1
             url = site["fuente_pases"]

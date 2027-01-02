@@ -64,6 +64,14 @@ class Integration(unittest.TestCase):
         self.prices = self.enterContext(patch.object(bejar, "price", return_value=PRICES))
         self.rooms = self.enterContext(patch.object(bejar, "facility", return_value=FACILITY))
 
+    def test_search_passes_its_guide_budget_to_the_contrast(self):
+        original = recintos.Combined.for_cinemas
+        with patch.object(
+            recintos.Combined, "for_cinemas", autospec=True, side_effect=original
+        ) as scoped:
+            self.app.find(dict(ciudad="Avilés", cine="Cine de los Martes", fecha=DAY, guias=3))
+        self.assertEqual(scoped.call_args.args[2], 3)
+
     def test_venue_without_a_live_schedule_never_claims_an_empty_bill(self):
         q = dict(ciudad="Avilés", cine="Cine de los Martes", fecha=DAY)
         result = catalogo.cinema(self.app, q)

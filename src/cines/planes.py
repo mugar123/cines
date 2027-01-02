@@ -429,7 +429,9 @@ def search(
     suggestions = set()
     if cinemas:
         cities = list(dict.fromkeys(query_city(c) for c in cinemas.values()))
-        rows = _listings(q, scoped(source, cinemas.values()), cities, rules.date, notices)
+        rows = _listings(
+            q, scoped(source, cinemas.values(), q.get("guias")), cities, rules.date, notices
+        )
         options, suggestions = _candidates(q, cinemas, rows, watchlist, rules, now, tz, notices)
         sessions = _sessions(q, options, rules, now, services, notices)
         for opt in options:
